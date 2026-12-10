@@ -19,39 +19,45 @@ The graphics engine is cold. Warmth exists only in Solomon’s Porch and in the 
 ## Quick Start
 
 ```bash
-# 1. Clone this package
-# 2. Add the engine as submodule
 git submodule add https://github.com/ljrseals-dev/Fight-Game.git engine
 git submodule add https://github.com/ljrseals-dev/ParallaxForge-V2.git parallax-engine
-
-# 3. Build engine first (see engine/README.md)
 cd engine && mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 cmake --build .
 ctest --output-on-failure
 ```
 
+## Outer Circuit Gate — first playable-scene prototype
+
+The first authored, deterministic ground-plane scene is at
+`game/content/modules/outer_circuit_gate.scene.json`. It defines a 60 m × 36 m
+world, explicit spawn and exit trigger, stable collider IDs, circular pillars,
+axis-aligned wall footprints, and Human-Eye camera metadata. The scene is an
+engineering prototype—not yet a canonical or complete 3D level.
+
+Validate it with the Python standard library:
+
+```bash
+python tools/validate_scene.py
+python -m unittest discover -s tests -v
+```
+
+CMake registers these scene checks as CTest tests when a Python 3 interpreter
+is available. See [the scene implementation notes](docs/OUTER_CIRCUIT_GATE_SCENE.md)
+for coordinate conventions, collision scope, and marble-physics integration.
+
 ## Project Layout
 
 ```
 City-of-the-Eye/
 ├── narrative/                 # Chapter 16 Narrative Engine source of truth
-│   ├── WORLD_BIBLE.md
-│   ├── roles/
-│   ├── plots/
-│   ├── enemies/
-│   └── reports/
-├── parallax/                  # 7-Layer / 6-Module Endless World definition
-│   ├── LAYERS.md
-│   ├── MODULES.md
-│   └── SEQUENCING.md
+├── parallax/                  # 7-Layer / 6-Module world definition
 ├── game/
-│   ├── systems/               # ReciprocalDamage, AlgebraicEmbedding, ScripturalResonance, SphinxMusic
-│   ├── content/
-│   └── modules/               # The six endless world tiles
-├── art-reference/             # Concept art inventory + usage notes
+│   ├── systems/               # ReciprocalDamage, AlgebraicEmbedding, etc.
+│   ├── content/modules/       # Authored level-scene data
+│   └── modules/               # Six world modules
+├── art-reference/
 ├── engine-notes/
-│   └── INTEGRATION.md
 └── docs/
 ```
 
@@ -64,8 +70,8 @@ cold · clinical · oddly vibrant
 
 - Narrative first-pass complete (Roles / Plot / Enemies / WORLD_BIBLE)
 - 7-Layer / 6-Module world architecture defined and ParallaxForge-aligned
-- Concept art locked for Calibrator, Calibration Lance, Living Biblical Codex, City environments
-- C++ system stubs and module scaffolding ready for implementation on the Fight-Game ECS
+- C++ system stubs and module scaffolding
+- Outer Circuit Gate: deterministic 2D ground-plane scene prototype authored; engine rendering, full 3D collision, playtesting, and marble-model training remain outstanding
 
 ## License
 
