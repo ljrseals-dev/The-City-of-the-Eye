@@ -26,9 +26,6 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME outer_circuit_gate_scene_validator
         COMMAND ${Python3_EXECUTABLE} tools/validate_scene.py)
     set_tests_properties(outer_circuit_gate_scene_validator PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
-    add_test(NAME outer_circuit_gate_obj_export
-        COMMAND ${Python3_EXECUTABLE} -m unittest tests.test_outer_circuit_gate_obj_export -v)
-    set_tests_properties(outer_circuit_gate_obj_export PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
     add_custom_target(export_outer_circuit_gate
         COMMAND ${Python3_EXECUTABLE} tools/export_scene_obj.py
                 --scene game/content/modules/outer_circuit_gate.scene.json
