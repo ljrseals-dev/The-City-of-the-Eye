@@ -25,13 +25,15 @@ class OuterCircuitGateObjExportTests(unittest.TestCase):
 
     def test_export_is_deterministic(self):
         with tempfile.TemporaryDirectory() as directory:
-            first = Path(directory) / "first.obj"
-            second = Path(directory) / "second.obj"
-            export_scene(SCENE, first)
-            export_scene(SCENE, second)
-            self.assertEqual(first.read_bytes(), second.read_bytes())
-            self.assertEqual(first.with_suffix(".mtl").read_bytes(),
-                             second.with_suffix(".mtl").read_bytes())
+            output = Path(directory) / "outer_circuit_gate.obj"
+            export_scene(SCENE, output)
+            first_obj = output.read_bytes()
+            first_mtl = output.with_suffix(".mtl").read_bytes()
+            first_camera = output.with_suffix(".camera.json").read_bytes()
+            export_scene(SCENE, output)
+            self.assertEqual(first_obj, output.read_bytes())
+            self.assertEqual(first_mtl, output.with_suffix(".mtl").read_bytes())
+            self.assertEqual(first_camera, output.with_suffix(".camera.json").read_bytes())
 
 if __name__ == "__main__":
     unittest.main()
