@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "scene_id": "city-of-the-eye.outer-circuit-gate.playable-prototype",
+  "source_revision": "cd0ea7680af75ad1c0056d6f098e9d9de15545ac",
+  "units": "metres",
+  "coordinate_system": {
+    "plane": "XZ",
+    "export_axes": [
+      "X",
+      "Z"
+    ],
+    "origin": "south-west-corner",
+    "positive_x": "east",
+    "positive_z": "north"
+  },
+  "world": {
+    "width": 60,
+    "height": 36,
+    "gravity": [
+      0,
+      -9.81
+    ],
+    "restitution": 0.72
+  },
+  "simulation": {
+    "fixed_timestep_seconds": 0.01,
+    "marble_radius": 0.45,
+    "linear_damping_per_second": 0.08,
+    "seed_policy": "explicit"
+  },
+  "spawn": [
+    4,
+    18
+  ],
+  "goal": {
+    "id": "outer_gate_exit",
+    "center": [
+      55,
+      18
+    ],
+    "radius": 2,
+    "kind": "trigger",
+    "not_a_collider": true
+  },
+  "circle_obstacles": [
+    {
+      "id": "gate_pillar_west",
+      "center": [
+        17,
+        11
+      ],
+      "radius": 1.25
+    },
+    {
+      "id": "gate_pillar_east",
+      "center": [
+        17,
+        25
+      ],
+      "radius": 1.25
+    },
+    {
+      "id": "optic_pillar_north",
+      "center": [
+        31,
+        29
+      ],
+      "radius": 1
+    },
+    {
+      "id": "optic_pillar_south",
+      "center": [
+        31,
+        7
+      ],
+      "radius": 1
+    },
+    {
+      "id": "iris_pillar_north",
+      "center": [
+        45,
+        25
+      ],
+      "radius": 1.1
+    },
+    {
+      "id": "iris_pillar_south",
+      "center": [
+        45,
+        11
+      ],
+      "radius": 1.1
+    }
+  ],
+  "rectangles": [
+    {
+      "id": "west_boundary_south",
+      "center": [
+        30,
+        0.5
+      ],
+      "half_extents": [
+        30,
+        0.5
+      ]
+    },
+    {
+      "id": "west_boundary_north",
+      "center": [
+        30,
+        35.5
+      ],
+      "half_extents": [
+        30,
+        0.5
+      ]
+    },
+    {
+      "id": "west_boundary_west",
+      "center": [
+        0.5,
+        18
+      ],
+      "half_extents": [
+        0.5,
+        18
+      ]
+    },
+    {
+      "id": "west_boundary_east",
+      "center": [
+        59.5,
+        18
+      ],
+      "half_extents": [
+        0.5,
+        18
+      ]
+    },
+    {
+      "id": "approach_wall_south",
+      "center": [
+        11,
+        8
+      ],
+      "half_extents": [
+        5,
+        0.45
+      ]
+    },
+    {
+      "id": "approach_wall_north",
+      "center": [
+        11,
+        28
+      ],
+      "half_extents": [
+        5,
+        0.45
+      ]
+    },
+    {
+      "id": "first_gate_south_cheek",
+      "center": [
+        20,
+        14
+      ],
+      "half_extents": [
+        0.6,
+        3
+      ]
+    },
+    {
+      "id": "first_gate_north_cheek",
+      "center": [
+        20,
+        22
+      ],
+      "half_extents": [
+        0.6,
+        3
+      ]
+    },
+    {
+      "id": "circuit_wall_south_a",
+      "center": [
+        27,
+        4
+      ],
+      "half_extents": [
+        0.55,
+        3.5
+      ]
+    },
+    {
+      "id": "circuit_wall_south_b",
+      "center": [
+        27,
+        11
+      ],
+      "half_extents": [
+        0.55,
+        1.8
+      ]
+    },
+    {
+      "id": "circuit_wall_north_a",
+      "center": [
+        27,
+        32
+      ],
+      "half_extents": [
+        0.55,
+        3.5
+      ]
+    },
+    {
+      "id": "circuit_wall_north_b",
+      "center": [
+        27,
+        25
+      ],
+      "half_extents": [
+        0.55,
+        1.8
+      ]
+    },
+    {
+      "id": "central_channel_south",
+      "center": [
+        37,
+        13
+      ],
+      "half_extents": [
+        4,
+        0.45
+      ]
+    },
+    {
+      "id": "central_channel_north",
+      "center": [
+        37,
+        23
+      ],
+      "half_extents": [
+        4,
+        0.45
+      ]
+    },
+    {
+      "id": "iris_gate_south_cheek",
+      "center": [
+        49,
+        14
+      ],
+      "half_extents": [
+        0.6,
+        3
+      ]
+    },
+    {
+      "id": "iris_gate_north_cheek",
+      "center": [
+        49,
+        22
+      ],
+      "half_extents": [
+        0.6,
+        3
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "entry_threshold",
+      "kind": "checkpoint",
+      "center": [
+        7,
+        18
+      ],
+      "radius": 1
+    },
+    {
+      "id": "outer_circuit_arch",
+      "kind": "visual_anchor",
+      "center": [
+        20,
+        18
+      ],
+      "radius": 3.8
+    },
+    {
+      "id": "optical_iris",
+      "kind": "visual_anchor",
+      "center": [
+        39,
+        18
+      ],
+      "radius": 5
+    },
+    {
+      "id": "gate_exit",
+      "kind": "goal",
+      "center": [
+        55,
+        18
+      ],
+      "radius": 2
+    }
+  ],
+  "camera": {
+    "profile": "human-eye",
+    "horizontal_fov_deg": 110,
+    "peripheral_fov_horizontal_deg": 200,
+    "focus_target": "marble-and-next-traversable-opening",
+    "exposure_adaptation": "bounded",
+    "motion_policy": "comfort-clamped",
+    "parallax_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "note": "Camera values are metadata only; no rendered pixels enter the physics trainer."
+  },
+  "design_status": "authored-prototype-not-canonical-final-level"
+}
