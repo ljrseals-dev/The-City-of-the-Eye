@@ -12,6 +12,7 @@ Calibrator. It contains:
 - A respectful visual-profile record derived from the existing
   `narrative/WORLD_BIBLE.md` character signature.
 - Hierarchy, transform, quaternion, scale, and joint-limit validation.
+- A four-influence-per-vertex skin-binding contract with normalized-weight, duplicate-joint, and joint-index checks.
 - Deterministic parent-before-child world-transform evaluation.
 
 ## Coordinate and transform contract
@@ -30,7 +31,7 @@ This is a skeleton and transform foundation, not a finished character asset.
 It does not include:
 
 - Meshes, topology, UVs, materials, or textures.
-- Vertex weights or GPU/CPU skinning.
+- Authored production mesh weights or GPU/CPU skin deformation.
 - Animation clips, retargeting, locomotion, or procedural pose generation.
 - Inverse kinematics or physics-driven joints.
 - Renderer or Fight-Game ECS bindings.
