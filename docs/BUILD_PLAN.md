@@ -45,6 +45,7 @@
 - [x] Author parent-before-child bind hierarchy and local transforms.
 - [x] Add transform/hierarchy validation and deterministic world-pose composition.
 - [x] Preserve the established visual signature as profile metadata.
+- [x] Define a four-influence skin-binding contract and validate normalized weights and joint references.
 - [x] Register a C++ character-rig smoke test with CTest.
 - [ ] Execute the CMake build and CTest target in a C++20 environment.
 - [ ] Bind the rig to the Fight-Game entity/component model after engine integration is available.
