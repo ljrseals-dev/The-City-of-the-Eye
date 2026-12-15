@@ -19,9 +19,13 @@ target_link_libraries(city_of_the_eye_smoke PRIVATE city_of_the_eye_systems)
 add_executable(city_of_the_eye_character_rig_test tests/character_rig_test.cpp)
 target_link_libraries(city_of_the_eye_character_rig_test PRIVATE city_of_the_eye_systems)
 
+add_executable(city_of_the_eye_character_skinning_test tests/character_skinning_test.cpp)
+target_link_libraries(city_of_the_eye_character_skinning_test PRIVATE city_of_the_eye_systems)
+
 enable_testing()
 add_test(NAME smoke COMMAND city_of_the_eye_smoke)
 add_test(NAME character_rig COMMAND city_of_the_eye_character_rig_test)
+add_test(NAME character_skinning COMMAND city_of_the_eye_character_skinning_test)
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
