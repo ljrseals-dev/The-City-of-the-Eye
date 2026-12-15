@@ -172,7 +172,7 @@ inline bool finite(const Transform& value) {
     const float norm_squared = value.rotation.w * value.rotation.w +
         value.rotation.x * value.rotation.x + value.rotation.y * value.rotation.y +
         value.rotation.z * value.rotation.z;
-    return norm_squared > 1.0e-8F &&
+    return std::fabs(norm_squared - 1.0F) <= 1.0e-3F &&
         value.scale.x > 0.0F && value.scale.y > 0.0F && value.scale.z > 0.0F;
 }
 
