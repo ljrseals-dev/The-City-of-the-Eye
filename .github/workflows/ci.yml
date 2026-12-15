@@ -2,7 +2,7 @@ name: City of the Eye CI
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "apple-cider/**"]
   pull_request:
   workflow_dispatch:
 
