@@ -37,3 +37,19 @@
 - Deterministic replay from seed
 - No telemetry
 - Narrative cards remain the source of truth for design
+
+
+## Character foundation — in progress
+
+- [x] Define renderer-independent Calibrator body-part and joint identifiers.
+- [x] Author parent-before-child bind hierarchy and local transforms.
+- [x] Add transform/hierarchy validation and deterministic world-pose composition.
+- [x] Preserve the established visual signature as profile metadata.
+- [x] Register a C++ character-rig smoke test with CTest.
+- [ ] Execute the CMake build and CTest target in a C++20 environment.
+- [ ] Bind the rig to the Fight-Game entity/component model after engine integration is available.
+- [ ] Add mesh assets, weights, skinning, animation clips, and IK as separate reviewed work orders.
+- [ ] Implement and test the Calibrator's asymmetrical movement-lag behavior in the animation layer.
+
+The initial rig is a structural foundation only. It does not claim a finished
+rendered character, production-ready animation, or working skin deformation.
