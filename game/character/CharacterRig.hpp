@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+#include <span>
 
 namespace city_of_the_eye::character {
 
@@ -143,6 +144,57 @@ struct VisualProfile {
 };
 
 inline constexpr VisualProfile kCalibratorVisualProfile{};
+
+inline constexpr std::size_t kMaxSkinInfluences = 4;
+
+struct SkinInfluence {
+    PartId joint = PartId::Root;
+    float weight = 0.0F;
+};
+
+struct VertexSkinBinding {
+    std::array<SkinInfluence, kMaxSkinInfluences> influences{};
+    std::uint8_t influence_count = 0;
+};
+
+// Validates one vertex's normalized, non-duplicated joint influences. It does
+// not perform deformation or imply that any production mesh weights exist.
+inline bool validate_vertex_skin_binding(const VertexSkinBinding& binding) {
+    if (binding.influence_count == 0 ||
+        binding.influence_count > kMaxSkinInfluences) {
+        return false;
+    }
+    float total_weight = 0.0F;
+    for (std::size_t index = 0; index < binding.influence_count; ++index) {
+        const auto& influence = binding.influences[index];
+        if (static_cast<std::size_t>(influence.joint) >= kPartCount ||
+            !std::isfinite(influence.weight) || influence.weight < 0.0F) {
+            return false;
+        }
+        for (std::size_t prior = 0; prior < index; ++prior) {
+            if (binding.influences[prior].joint == influence.joint) {
+                return false;
+            }
+        }
+        total_weight += influence.weight;
+    }
+    return std::fabs(total_weight - 1.0F) <= 1.0e-4F;
+}
+
+inline bool validate_skin_bindings(
+    std::span<const VertexSkinBinding> bindings,
+    std::size_t expected_vertex_count
+) {
+    if (bindings.size() != expected_vertex_count) {
+        return false;
+    }
+    for (const auto& binding : bindings) {
+        if (!validate_vertex_skin_binding(binding)) {
+            return false;
+        }
+    }
+    return true;
+}
 
 struct RigPose {
     std::array<Transform, kPartCount> local{};
