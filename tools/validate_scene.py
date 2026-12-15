@@ -59,6 +59,6 @@ if __name__ == "__main__":
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("game/content/modules/outer_circuit_gate.scene.json")
     problems = validate(path)
     if problems:
-        print("\\n".join(f"ERROR: {problem}" for problem in problems), file=sys.stderr)
+        print("\n".join(f"ERROR: {problem}" for problem in problems), file=sys.stderr)
         raise SystemExit(1)
     print(f"Valid scene: {path}")
