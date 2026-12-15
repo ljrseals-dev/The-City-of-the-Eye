@@ -51,11 +51,11 @@ for coordinate conventions, collision scope, and marble-physics integration.
 A renderer-independent C++20 skeleton contract is available at
 `game/character/CharacterRig.hpp`. It defines stable body-part identifiers,
 the parent/bind-pose hierarchy, joint metadata, validated transforms, and
-deterministic world-pose composition. The fractured left-eye lens implant and
+deterministic world-pose composition, and a validated four-influence skin-binding contract. The fractured left-eye lens implant and
 the established Calibrator visual signature are represented as rig/profile
 metadata.
 
-This is not yet a skinned or rendered character. Meshes, vertex weights,
+This is not yet a skinned or rendered character. Mesh assets, authored mesh weights and skin deformation,
 animation clips, inverse kinematics, engine ECS bindings, and actual
 asymmetrical movement-lag behavior remain separate implementation work.
 See [the rig contract](game/character/README.md).
