@@ -31,7 +31,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:14px;ma
 <div class="controls" aria-label="Touch controls"><button data-key="left">←</button><button data-key="up">↑</button><button data-key="down">↓</button><button data-key="right">→</button><button id="restart">↻</button></div></footer>
 </main>
 <script type="module">
-import {createGame,stepGame,restartGame,FIXED_DT,HAZARDS} from "./runtime.mjs";
+import {createGame,stepGame,restartGame,FIXED_DT,HAZARDS} from "../game/runtime.mjs";
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);let scene,state,keys={},last=0,acc=0,raf=0;
 const keyMap={ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowUp:"up",w:"up",ArrowDown:"down",s:"down"};
