@@ -18,6 +18,15 @@ The graphics engine is cold. Warmth exists only in Solomon’s Porch and in the 
 
 ## Quick Start
 
+### Play the first module
+
+```bash
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/play/` in a browser. Use WASD or arrow keys (touch controls are included) to guide the marble through the Outer Circuit Gate. Reach the gold iris, avoid fracture seams, and restart with R. See [play/README.md](play/README.md).
+
+
 ```bash
 git submodule add https://github.com/ljrseals-dev/Fight-Game.git engine
 git submodule add https://github.com/ljrseals-dev/ParallaxForge-V2.git parallax-engine
@@ -71,7 +80,7 @@ cold · clinical · oddly vibrant
 - Narrative first-pass complete (Roles / Plot / Enemies / WORLD_BIBLE)
 - 7-Layer / 6-Module world architecture defined and ParallaxForge-aligned
 - C++ system stubs and module scaffolding
-- Outer Circuit Gate: deterministic 2D ground-plane scene prototype authored; engine rendering, full 3D collision, playtesting, and marble-model training remain outstanding
+- Outer Circuit Gate: offline browser-playable 2D vertical slice with fixed-step deterministic marble movement, scene collision, fracture hazards, lives, goal, restart, and runtime tests; final 3D engine integration and later modules remain outstanding
 
 ## License
 

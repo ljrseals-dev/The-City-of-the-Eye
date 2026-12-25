@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e18">
+<title>City of the Eye — Outer Circuit Gate</title>
+<style>
+:root{color-scheme:dark;font-family:ui-sans-serif,system-ui,sans-serif;background:#080d16;color:#e7edf4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#17243a,#080d16 65%);display:grid;place-items:center;padding:18px}
+main{width:min(1100px,100%)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 12px}
+h1{font-size:clamp(1.15rem,3vw,1.8rem);letter-spacing:.12em;text-transform:uppercase;margin:0}
+.sub{color:#9aabc0;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;margin-top:5px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{border:1px solid #34445b;background:#111b2b;padding:8px 12px;border-radius:8px;font-size:.85rem}
+.stat b{color:#e6c879;margin-left:6px}.stage{position:relative;border:1px solid #42536b;border-radius:12px;overflow:hidden;background:#0b1422;box-shadow:0 24px 80px #0009}
+canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:none}
+.overlay{position:absolute;inset:0;display:none;place-items:center;background:#060b13c9;text-align:center;padding:20px}.overlay.show{display:grid}
+.panel{max-width:440px;background:#101b2b;border:1px solid #65738a;border-radius:12px;padding:24px}.panel h2{margin:0 0 8px;letter-spacing:.12em;text-transform:uppercase}.panel p{color:#bac6d6;line-height:1.5}
+button{border:1px solid #b99a54;border-radius:8px;background:#d5b86f;color:#15120b;font-weight:800;padding:11px 18px;cursor:pointer}
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px;color:#a8b6c9;font-size:.85rem}.controls{display:flex;gap:6px;align-items:center}
+.controls button{min-width:42px;padding:10px 12px;background:#17243a;color:#e6edf7;border-color:#50627b;touch-action:none}
+#message{min-height:1.3em;color:#e3c77c}
+@media(max-width:600px){header,footer{align-items:flex-start;flex-direction:column}.hud{justify-content:flex-start}.stat{padding:6px 9px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>City of the Eye</h1><div class="sub">Module 01 · Outer Circuit Gate</div></div>
+<div class="hud"><div class="stat">Integrity <b id="lives">3 / 3</b></div><div class="stat">Time <b id="time">0.0s</b></div><div class="stat">State <b id="status">ACTIVE</b></div></div></header>
+<div class="stage"><canvas id="game" width="1200" height="720" aria-label="Top-down Outer Circuit Gate marble game"></canvas>
+<div class="overlay" id="overlay"><div class="panel"><h2 id="resultTitle">Calibration complete</h2><p id="resultText"></p><button id="again">Restart calibration</button></div></div></div>
+<footer><div><div id="message">Loading scene…</div><div>Move: WASD / arrows · Reach the gold iris · Avoid fracture seams</div></div>
+<div class="controls" aria-label="Touch controls"><button data-key="left">←</button><button data-key="up">↑</button><button data-key="down">↓</button><button data-key="right">→</button><button id="restart">↻</button></div></footer>
+</main>
+<script type="module">
+import {createGame,stepGame,restartGame,FIXED_DT,HAZARDS} from "../game/runtime.mjs";
+const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d");
+const $=id=>document.getElementById(id);let scene,state,keys={},last=0,acc=0,raf=0;
+const keyMap={ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowUp:"up",w:"up",ArrowDown:"down",s:"down"};
+addEventListener("keydown",e=>{const k=keyMap[e.key];if(k){keys[k]=true;e.preventDefault()}if(e.key.toLowerCase()==="r")restart()});
+addEventListener("keyup",e=>{const k=keyMap[e.key];if(k)keys[k]=false});
+document.querySelectorAll("[data-key]").forEach(b=>{const k=b.dataset.key;for(const ev of ["pointerdown","pointerup","pointerleave","pointercancel"])b.addEventListener(ev,e=>{e.preventDefault();keys[k]=ev==="pointerdown"})});
+function restart(){if(scene){state=restartGame(scene,state);keys={};$("overlay").classList.remove("show");$("status").textContent="ACTIVE";$("message").textContent=state.lastEvent;}}
+$("restart").onclick=restart;$("again").onclick=restart;
+function point(x,z){return [x/60*canvas.width,canvas.height-z/36*canvas.height]}
+function draw(){
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle="#101c2b";ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle="#22344b";ctx.lineWidth=1;for(let x=0;x<=60;x+=2){const [px]=point(x,0);ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke()}for(let z=0;z<=36;z+=2){const [,py]=point(0,z);ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(w,py);ctx.stroke()}
+ // Floor illumination and gate architecture
+ let g=ctx.createLinearGradient(0,0,w,0);g.addColorStop(0,"#1a2c3d");g.addColorStop(.5,"#172d3d");g.addColorStop(1,"#302a22");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ for(const r of scene.rectangles){const [x,z]=r.center,[hx,hz]=r.half_extents,[px,py]=point(x-hx,z+hz),[qx,qy]=point(x+hx,z-hz);ctx.fillStyle="#526477";ctx.fillRect(px,py,qx-px,qy-py);ctx.strokeStyle="#91a1b1";ctx.strokeRect(px,py,qx-px,qy-py)}
+ for(const c of scene.circle_obstacles){const [x,y]=point(...c.center),rad=c.radius/60*w;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle="#738092";ctx.fill();ctx.strokeStyle="#c4cbd3";ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(x,y,rad*.58,0,Math.PI*2);ctx.strokeStyle="#3d4d60";ctx.stroke()}
+ for(const z of HAZARDS){const [x,y]=point(z.x,z.z),rad=z.radius/60*w;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle="#a43d43aa";ctx.fill();ctx.strokeStyle="#ff7272";ctx.setLineDash([8,7]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#ffb2a8";ctx.font="14px sans-serif";ctx.textAlign="center";ctx.fillText("FRACTURE",x,y+5)}
+ const [gx,gy]=point(...scene.goal.center),gr=scene.goal.radius/60*w;ctx.beginPath();ctx.arc(gx,gy,gr,0,Math.PI*2);ctx.fillStyle="#e2bd6550";ctx.fill();ctx.strokeStyle="#f2d17d";ctx.lineWidth=6;ctx.stroke();ctx.beginPath();ctx.arc(gx,gy,gr*.56,0,Math.PI*2);ctx.strokeStyle="#fff0bd";ctx.lineWidth=2;ctx.stroke();
+ const [sx,sy]=point(...scene.spawn);ctx.beginPath();ctx.arc(sx,sy,13,0,Math.PI*2);ctx.strokeStyle="#78c8bd";ctx.lineWidth=3;ctx.stroke();
+ const [mx,my]=point(state.x,state.z),mr=.45/60*w;ctx.beginPath();ctx.arc(mx,my,mr,0,Math.PI*2);ctx.fillStyle="#e9edf3";ctx.shadowColor="#b7d7ee";ctx.shadowBlur=18;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#718da8";ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(mx-4,my-5,mr*.32,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+}
+function frame(now){if(!scene)return;const elapsed=Math.min((now-last)/1000,.05);last=now;acc+=elapsed;while(acc>=FIXED_DT){stepGame(state,keys,scene,FIXED_DT);acc-=FIXED_DT}
+ draw();$("lives").textContent=state.lives+" / 3";$("time").textContent=state.elapsed.toFixed(1)+"s";$("status").textContent=state.status.toUpperCase();$("message").textContent=state.lastEvent;
+ if(state.status!=="playing"){$("resultTitle").textContent=state.status==="won"?"Gate calibrated":"Calibration failed";$("resultText").textContent=state.lastEvent;$("overlay").classList.add("show");return}
+ raf=requestAnimationFrame(frame)}
+fetch("../game/content/modules/outer_circuit_gate.scene.json").then(r=>{if(!r.ok)throw Error("Scene file could not be loaded");return r.json()}).then(data=>{scene=data;state=createGame(scene,0xC17E);$("message").textContent=state.lastEvent;last=performance.now();raf=requestAnimationFrame(frame)}).catch(e=>{$("message").textContent="Unable to load scene: "+e.message});
+</script></body></html>
