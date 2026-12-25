@@ -46,6 +46,20 @@ CMake registers these scene checks as CTest tests when a Python 3 interpreter
 is available. See [the scene implementation notes](docs/OUTER_CIRCUIT_GATE_SCENE.md)
 for coordinate conventions, collision scope, and marble-physics integration.
 
+## Calibrator character rig — structural foundation
+
+A renderer-independent C++20 skeleton contract is available at
+`game/character/CharacterRig.hpp`. It defines stable body-part identifiers,
+the parent/bind-pose hierarchy, joint metadata, validated transforms, and
+deterministic world-pose composition, and a validated four-influence skin-binding contract. The fractured left-eye lens implant and
+the established Calibrator visual signature are represented as rig/profile
+metadata.
+
+This is not yet a skinned or rendered character. Mesh assets, authored mesh weights and skin deformation,
+animation clips, inverse kinematics, engine ECS bindings, and actual
+asymmetrical movement-lag behavior remain separate implementation work.
+See [the rig contract](game/character/README.md).
+
 ## Project Layout
 
 ```
