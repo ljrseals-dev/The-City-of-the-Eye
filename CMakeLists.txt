@@ -27,3 +27,10 @@ if(Python3_Interpreter_FOUND)
         COMMAND ${Python3_EXECUTABLE} tools/validate_scene.py)
     set_tests_properties(outer_circuit_gate_scene_validator PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
+
+find_program(NODE_EXECUTABLE node)
+if(NODE_EXECUTABLE)
+    add_test(NAME outer_circuit_gate_runtime
+        COMMAND ${NODE_EXECUTABLE} --test play/tests/runtime.test.mjs)
+    set_tests_properties(outer_circuit_gate_runtime PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+endif()
