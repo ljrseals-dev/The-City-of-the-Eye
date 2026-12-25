@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createGame, stepGame, restartGame, replay } from "../runtime.mjs";
+import { createGame, stepGame, restartGame, replay } from "../../game/runtime.mjs";
 const scene = JSON.parse(await readFile(new URL("../../game/content/modules/outer_circuit_gate.scene.json", import.meta.url), "utf8"));
 test("scene creates a deterministic initial player state", () => {
   const a=createGame(scene,123), b=createGame(scene,123);
