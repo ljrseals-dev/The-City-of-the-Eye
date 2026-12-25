@@ -11,9 +11,9 @@ test("movement advances the marble and collision keeps it out of a wall", () => 
   const s=createGame(scene,9), x=s.x;
   for(let i=0;i<100;i++)stepGame(s,{right:true},scene);
   assert.ok(s.x>x+1); assert.ok(Number.isFinite(s.vx));
-  const wall=createGame(scene,9); wall.x=10.8; wall.z=18; wall.vx=8;
+  const wall=createGame(scene,9); wall.x=15.6; wall.z=11; wall.vx=8;
   for(let i=0;i<10;i++)stepGame(wall,{right:true},scene);
-  assert.ok(wall.x<15.6,"marble should not tunnel through the approach wall");
+  assert.ok(wall.x<17,"marble should be deflected by the gate pillar");
 });
 test("fracture contact consumes integrity and final contact loses", () => {
   const s=createGame(scene,4); s.x=31.5;s.z=18;
